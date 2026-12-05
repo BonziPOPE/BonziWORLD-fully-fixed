@@ -16,10 +16,12 @@ All the source code for the server and client is publicly available here. If you
 ## Setup
 In a terminal/command prompt, navigate to where you'd like BonziWORLD to be placed and run the following:
 ```
-git clone https://github.com/joseph14078/BonziWORLD
-cd BonziWORLD
+git clone https://github.com/BonziPOPE/BonziWORLD-fully-fixed
+cd BonziWORLD-fully-fixed
 ```
 
+### Client
+This part is unneeded. The client comes pre-built.
 ### Server
 ```
 cd server
