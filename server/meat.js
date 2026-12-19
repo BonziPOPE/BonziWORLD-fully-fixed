@@ -168,16 +168,21 @@ let userCommands = {
             rng: Math.random()
         });
     },
-    "youtube": function(vidRaw) {
-        if(!this.room.rid.startsWith("js-")){
-            if(vidRaw.includes("\"")){
-                this.room.emit("talk",{
-                    guid: this.guid,
-                    text:"Hey im hacker lol i hack everywhere im so smart and hacky"
-                })
-                return;
-            }
-        }
+    "youtube": function(vidRaw) {  
+	if(vidRaw.includes("\"")){
+		this.room.emit("talk", {
+			guid: this.guid,
+			text:"I'M PRETENDING TO BE A 1337 HAX0R BUT I'M ACTUALLY A SKRIPT KIDDI LMAO"
+		}); 
+		return;
+	}
+	if(vidRaw.includes("'")){ 
+		this.room.emit("talk", {
+			guid: this.guid,
+			text:"I'M PRETENDING TO BE A 1337 HAX0R BUT I'M ACTUALLY A SKRIPT KIDDI LMAO"
+		}); 
+		return;
+	}
         var vid = this.private.sanitize ? sanitize(vidRaw) : vidRaw;
         this.room.emit("youtube", {
             guid: this.guid,
@@ -277,9 +282,9 @@ let userCommands = {
     "sticker": function(sticker){
         if(Object.keys(stickers).includes(sticker)){
             this.room.emit('talk',{
-                text:`<img src="/img/stickers/${sticker}.png">`,
-                say:stickers[sticker],
-                guid:this.guid
+                text: `<img src="/img/stickers/${sticker}.png">`,
+                say: stickers[sticker],
+                guid: this.guid
             })
         }
     }
@@ -446,7 +451,7 @@ class User {
                 text: "HEY EVERYONE LOOK AT ME I'M TRYING TO SCREW WITH THE SERVER LMAO"
             };
         }
-	if(!data.text) return; //hacks smh
+		
         log.info.log('debug', 'talk', {
             guid: this.guid,
             text: data.text
@@ -454,12 +459,8 @@ class User {
 
         if (typeof data.text == "undefined")
             return;
-        let text;
-	if(this.room.rid.startsWith('js-')){
-            text = data.text
-        }else{
-            text = this.private.sanitize ? sanitize(data.text,settingsSantize) : data.text;
-        }
+		
+        let text = this.private.sanitize ? sanitize(data.text) : data.text;
         if ((text.length <= this.room.prefs.char_limit) && (text.length > 0)) {
             this.room.emit('talk', {
                 guid: this.guid,
